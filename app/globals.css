@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+:root {
+  --background: #05070c;
+  --foreground: #eaf1ff;
+  --ink: #0b111c;
+  --mint: #8ef0c0;
+  --amber: #f5c26b;
+  --violet: #a78bfa;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-mint: var(--mint);
+  --color-amber: var(--amber);
+  --color-violet: var(--violet);
+
+  --text-caption: clamp(0.75rem, 0.7rem + 0.15vw, 0.875rem);
+  --text-body: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+  --text-lead: clamp(1.125rem, 1rem + 0.5vw, 1.5rem);
+  --text-heading: clamp(1.75rem, 1.2rem + 2vw, 3.25rem);
+  --text-hero: clamp(2.5rem, 1.4rem + 5.5vw, 6.5rem);
+}
+
+@theme inline {
+  --font-sans: var(--font-sans-stack);
+  --font-display: var(--font-display-stack);
+}
+
+:root {
+  --font-sans-stack: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-display-stack: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+}
+
+@utility text-caption { font-size: var(--text-caption); }
+@utility text-body { font-size: var(--text-body); }
+@utility text-lead { font-size: var(--text-lead); }
+
+@utility text-heading {
+  font-size: var(--text-heading);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+@utility text-hero {
+  font-size: var(--text-hero);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans-stack);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--mint); color: #04120b; }
+
+/* a faint grid, the visual grammar of a data site rather than a dashboard */
+.grid-backdrop {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 50% 0%, black 20%, transparent 75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
